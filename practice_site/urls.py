@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.http import HttpResponse
+from notes.models import PracticeNote
+
+def home(request):
+    notes = PracticeNote.objects.all()
+    items = "".join(f"<li>{n.title}</li>" for n in notes)
+    return HttpResponse(f"<h1>Live Practice Site</h1><ul>{items}</ul><a href='/admin'>Go to Admin</a>")
 
 urlpatterns = [
+    path('',home),
     path('admin/', admin.site.urls),
 ]
